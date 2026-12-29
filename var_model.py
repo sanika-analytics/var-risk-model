@@ -5,8 +5,6 @@ import numpy as np
 from scipy import stats
 import matplotlib.pyplot as plt
 import seaborn as sns
-import warnings
-warnings.filterwarnings('ignore')
 
 tickers = ['TCS.NS', 'INFY.NS', 'HDFCBANK.NS', 'RELIANCE.NS',
            'WIPRO.NS', 'BAJFINANCE.NS', 'MARUTI.NS',
@@ -18,8 +16,8 @@ print("Missing values per stock:")
 print(prices.isnull().sum())
 prices = prices.dropna()
 
-returns = np.log(prices / prices.shift(1)).dropna()
-weights = np.array([1/10] * 10)
+returns = prices.pct_change().dropna()
+weights = np.full(returns.shape[1], 1 / returns.shape[1])
 portfolio_returns = returns.dot(weights)
 
 portfolio_value = 10_000_000  # Rs 1 Crore
@@ -32,9 +30,10 @@ historical_var_rs_99 = historical_var_99 * portfolio_value
 cvar_99 = -portfolio_returns[portfolio_returns <= var_threshold].mean()
 
 # Parametric VaR
+mu = portfolio_returns.mean()
 sigma = portfolio_returns.std()
 z_99 = stats.norm.ppf(confidence)   # 2.326
-parametric_var_99 = z_99 * sigma
+parametric_var_99 = -(mu - z_99 * sigma)
 
 # Rolling 250-day backtest: 1 = loss exceeded VaR that day
 flags = []
@@ -45,8 +44,9 @@ for i in range(250, len(portfolio_returns)):
 flags = pd.Series(flags, index=portfolio_returns.index[250:])
 
 # Basel zones are defined on the most recent 250 days
-exceptions = int(flags.iloc[-250:].sum())
-exception_rate = exceptions / 250 * 100
+backtest_window = flags.iloc[-250:]
+exceptions = int(backtest_window.sum())
+exception_rate = exceptions / len(backtest_window) * 100
 if exceptions <= 4:
     zone = "GREEN"
 elif exceptions <= 9:
@@ -66,11 +66,11 @@ plt.hist(portfolio_returns * 100, bins=100, color='steelblue', alpha=0.7)
 plt.axvline(-historical_var_99 * 100, color='red', linewidth=2, label='99% Historical VaR')
 plt.axvline(-cvar_99 * 100, color='darkred', linestyle='--', label='CVaR (Expected Shortfall)')
 plt.title('Portfolio Daily Return Distribution')
-plt.xlabel('Daily log return (%)')
+plt.xlabel('Daily return (%)')
 plt.legend()
 plt.tight_layout()
 plt.savefig('histogram.png', dpi=150)
-plt.show()
+plt.close()
 
 # Stock return correlation heatmap
 plt.figure(figsize=(10, 8))
@@ -78,4 +78,4 @@ sns.heatmap(returns.corr(), annot=True, fmt='.2f', cmap='RdYlGn', center=0)
 plt.title('Stock Return Correlation')
 plt.tight_layout()
 plt.savefig('heatmap.png', dpi=150)
-plt.show()
+plt.close()
