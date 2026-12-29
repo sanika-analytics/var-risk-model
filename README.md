@@ -14,7 +14,7 @@ Python market-risk engine computing **99% Historical VaR**, **99% Parametric VaR
 
 ## Portfolio Universe & Data
 
-- **Constituents (10 NSE Large-Caps, Equal Weight 10% each):**  
+- **Constituents (10 NSE Large-Caps, Equal Weight 10% each):**
   `TCS.NS` · `INFY.NS` · `HDFCBANK.NS` · `RELIANCE.NS` · `WIPRO.NS` · `BAJFINANCE.NS` · `MARUTI.NS` · `SUNPHARMA.NS` · `ITC.NS` · `NESTLEIND.NS`
 - **Sample Window:** `2021-01-01` to `2024-01-01` (`741` trading days via `yfinance`)
 - **Notional Exposure:** `₹1,00,00,000` (`₹1 Crore`)
@@ -56,6 +56,6 @@ python var_model.py
 
 ## Author
 
-**Sanika Patil**  
-PGDM Finance (Batch 2025–2027), N. L. Dalmia Institute of Management Studies & Research  
-[GitHub Profile](https://github.com/sanika-analytics) · [sanika.anil.patil@nldalmia.edu.in](mailto:sanika.anil.patil@nldalmia.edu.in)
+**Sanika Patil**
+PGDM Finance (Batch 2025–2027), N. L. Dalmia Institute of Management Studies & Research
+[@sanikapatil-fin](https://github.com/sanikapatil-fin) · [sanika.anil.patil@nldalmia.edu.in](mailto:sanika.anil.patil@nldalmia.edu.in)
