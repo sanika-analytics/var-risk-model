@@ -1,4 +1,3 @@
-# var_model.py
 import yfinance as yf
 import pandas as pd
 import numpy as np
@@ -10,7 +9,7 @@ tickers = ['TCS.NS', 'INFY.NS', 'HDFCBANK.NS', 'RELIANCE.NS',
            'WIPRO.NS', 'BAJFINANCE.NS', 'MARUTI.NS',
            'SUNPHARMA.NS', 'ITC.NS', 'NESTLEIND.NS']
 
-prices = yf.download(tickers, start='2021-01-01', end='2024-01-01')['Close']
+prices = yf.download(tickers, start='2021-01-01', end='2024-01-01', threads=False)['Close']
 print("Shape of data:", prices.shape)
 print("Missing values per stock:")
 print(prices.isnull().sum())
